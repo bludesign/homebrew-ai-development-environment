@@ -1,8 +1,8 @@
 class AiDevelopmentEnvironment < Formula
   desc "AI-focused development environment"
   homepage "https://github.com/bludesign/ai-development-environment"
-  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.165.tar.gz"
-  sha256 "54d15fc1706997a694cab9ffe92529cc4fde80c0b6a13a32bb6ec3c46d3d9531"
+  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.166.tar.gz"
+  sha256 "dbbe105b88c1422f8f4104f38a66db4567d932fba7a1b3e21f3a5c2d114f3dcc"
 
   depends_on :macos
   depends_on "node@24"
