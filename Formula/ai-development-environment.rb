@@ -1,18 +1,18 @@
 class AiDevelopmentEnvironment < Formula
   desc "AI-focused development environment"
   homepage "https://github.com/bludesign/ai-development-environment"
-  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.171.tar.gz"
-  sha256 "29cb8ced3c16c9c3e542b65edfb15d9c39447de97da1e49b9987b5a9df2c8783"
+  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.172.tar.gz"
+  sha256 "f7db00d967ac65150fb133335135814670a14cc11faa63c5e7b93fd9fe6c48ac"
 
   depends_on :macos
-  depends_on "node@24"
+  depends_on "node@26"
 
   def install
     system "npm", "ci"
     system "npm", "run", "build"
 
     libexec.install ".next/standalone"
-    node = formula_opt_bin("node@24")/"node"
+    node = formula_opt_bin("node@26")/"node"
 
     # Self-contained Prisma toolchain so the service can apply migrations on start without the
     # app's dev dependencies. The Prisma 7 `prisma` package bundles a WASM schema engine, so
@@ -23,15 +23,20 @@ class AiDevelopmentEnvironment < Formula
     migrate_dir = libexec/"prisma-runtime"
     migrate_dir.mkpath
     migrate_dir.install "prisma"
-    (migrate_dir/"prisma.config.js").write <<~JS
-      const path = require("node:path");
-      const { defineConfig } = require("prisma/config");
+    if File.file?("scripts/npm/prisma.config.cjs")
+      migrate_dir.install "scripts/npm/prisma.config.cjs" => "prisma.config.js"
+    else
+      (migrate_dir/"prisma.config.js").write <<~JS
+        const path = require("node:path");
+        const { defineConfig } = require("prisma/config");
 
-      module.exports = defineConfig({
-        schema: path.join(__dirname, "prisma", "schema.prisma"),
-        datasource: { url: process.env.DATABASE_URL },
-      });
-    JS
+        module.exports = defineConfig({
+          schema: path.join(__dirname, "prisma", "schema.prisma"),
+          datasource: { url: process.env.DATABASE_URL },
+        });
+      JS
+    end
+    (migrate_dir/"package.json").write '{"private":true,"allowScripts":{"prisma":true,"@prisma/engines":true}}'
     # The standalone Prisma CLI is installed into its own prefix purely as a migration tool
     # for the service; this is separate from the app that `npm run build` produced.
     migrate_install_args = ["install", "--prefix", migrate_dir, "prisma@7.8.0"]
