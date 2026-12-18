@@ -1,12 +1,12 @@
 class ControlAgent < Formula
   desc "Outbound macOS control agent for AI Development Environment"
   homepage "https://github.com/bludesign/ai-development-environment"
-  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.171.tar.gz"
-  sha256 "29cb8ced3c16c9c3e542b65edfb15d9c39447de97da1e49b9987b5a9df2c8783"
+  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.172.tar.gz"
+  sha256 "f7db00d967ac65150fb133335135814670a14cc11faa63c5e7b93fd9fe6c48ac"
   head "https://github.com/bludesign/ai-development-environment.git", branch: "main"
 
   depends_on "cloudflared"
-  depends_on "node@24"
+  depends_on "node@26"
 
   def install
     system "npm", "ci"
@@ -14,7 +14,7 @@ class ControlAgent < Formula
     system "npm", "run", "agent:build"
 
     libexec.install "packages/control-agent/dist/control-agent.js"
-    node = formula_opt_bin("node@24")/"node"
+    node = formula_opt_bin("node@26")/"node"
     (bin/"control-agent").write <<~BASH
       #!/bin/bash
       exec "#{node}" "#{opt_libexec}/control-agent.js" "$@"
