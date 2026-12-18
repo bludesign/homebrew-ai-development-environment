@@ -1,8 +1,8 @@
 class ControlAgent < Formula
   desc "Outbound macOS control agent for AI Development Environment"
   homepage "https://github.com/bludesign/ai-development-environment"
-  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.172.tar.gz"
-  sha256 "f7db00d967ac65150fb133335135814670a14cc11faa63c5e7b93fd9fe6c48ac"
+  url "https://github.com/bludesign/ai-development-environment/archive/refs/tags/v0.0.173.tar.gz"
+  sha256 "0cdf6efce28f11d56958fb8c5d9323ed47c96f0a4930a2176bb5eaadcef70104"
   head "https://github.com/bludesign/ai-development-environment.git", branch: "main"
 
   depends_on "cloudflared"
